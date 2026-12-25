@@ -1,0 +1,62 @@
+[project]
+name = "pumpwatch"
+version = "2.0.0"
+description = "How early can pump sensors warn of a failure, and at what cost in false alarms? A change rule, gradient boosting and an LSTM, tested walk-forward."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Piotr Drużdżel" }]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "torch>=2.16.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "mypy>=2.5.0",
+    "nbconvert>=7.18.0",
+    "pandas-stubs>=3.1.2.261202",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+# PyTorch's default Linux wheels bundle CUDA (several GB). The models here are small and run on
+# the CPU, so Linux takes the CPU-only build; macOS wheels from PyPI are CPU builds already.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "NPY", "PD", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E501"] # long strings in notebook cells are prose and plot labels
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"

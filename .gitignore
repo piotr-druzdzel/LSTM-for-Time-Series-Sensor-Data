@@ -1,4 +1,21 @@
-data
-.vscode
-.ipynb_checkpoints
-test.ipynb
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# The data are downloaded from Kaggle on the first run and keep their own terms
+data/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
